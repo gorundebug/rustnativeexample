@@ -8,7 +8,7 @@ COPY proto ./proto
 COPY src ./src
 RUN --mount=type=cache,id=rustnative-cargo-registry,target=/usr/local/cargo/registry \
     --mount=type=cache,id=rustnative-target,target=/workspace/target \
-    cargo build --release --bins \
+    cargo build --locked --release --bins \
     && cp target/release/orderservice /orderservice \
     && cp target/release/inventoryservice /inventoryservice
 
