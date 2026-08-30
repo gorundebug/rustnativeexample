@@ -1,6 +1,6 @@
 services:
   inventoryservice:
-    image: rustnativeexample-inventoryservice:latest
+    image: rustnativeexample-inventoryservice:local
     build:
       context: .
       target: inventoryservice
@@ -19,7 +19,7 @@ services:
     networks: [app_net]
 
   orderservice:
-    image: rustnativeexample-orderservice:latest
+    image: rustnativeexample-orderservice:local
     build:
       context: .
       target: orderservice
