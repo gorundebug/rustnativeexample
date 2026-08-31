@@ -1,8 +1,15 @@
 ARG DEPENDENCY_DOCKER_REGISTRY=docker.io
 FROM ${DEPENDENCY_DOCKER_REGISTRY}/library/rust:1.97-bookworm AS build
-ARG CARGO_REGISTRIES_CRATES_IO_INDEX=https://github.com/rust-lang/crates.io-index
-ENV CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse \
-    CARGO_REGISTRIES_CRATES_IO_INDEX=${CARGO_REGISTRIES_CRATES_IO_INDEX}
+ARG CARGO_REGISTRIES_CRATES_IO_INDEX=sparse+https://index.crates.io/
+RUN if [ "$CARGO_REGISTRIES_CRATES_IO_INDEX" != "sparse+https://index.crates.io/" ]; then \
+      mkdir -p "$CARGO_HOME"; \
+      printf '%s\n' \
+        '[source.crates-io]' \
+        'replace-with = "dependency-proxy"' \
+        '[source.dependency-proxy]' \
+        "registry = \"$CARGO_REGISTRIES_CRATES_IO_INDEX\"" \
+        > "$CARGO_HOME/config.toml"; \
+    fi
 WORKDIR /workspace
 COPY Cargo.toml Cargo.lock build.rs ./
 COPY proto ./proto
