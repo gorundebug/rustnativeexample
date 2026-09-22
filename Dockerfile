@@ -1,5 +1,5 @@
 ARG DEPENDENCY_DOCKER_REGISTRY=docker.io
-FROM ${DEPENDENCY_DOCKER_REGISTRY}/library/rust:1.97-bookworm AS build
+FROM ${DEPENDENCY_DOCKER_REGISTRY}/library/rust:1.98.1-bookworm AS build
 ARG CARGO_REGISTRIES_CRATES_IO_INDEX=sparse+https://index.crates.io/
 RUN if [ "$CARGO_REGISTRIES_CRATES_IO_INDEX" != "sparse+https://index.crates.io/" ]; then \
       mkdir -p "$CARGO_HOME"; \
