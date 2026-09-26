@@ -1,6 +1,6 @@
 services:
   inventoryservice:
-    image: rustnativeexample-inventoryservice:local
+    image: rustnativeexample-inventoryservice:${DOCKER_IMAGE_TAG:-local}
     build:
       context: .
       target: inventoryservice
@@ -19,7 +19,7 @@ services:
     networks: [app_net]
 
   orderservice:
-    image: rustnativeexample-orderservice:local
+    image: rustnativeexample-orderservice:${DOCKER_IMAGE_TAG:-local}
     build:
       context: .
       target: orderservice
